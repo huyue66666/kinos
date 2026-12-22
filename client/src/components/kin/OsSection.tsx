@@ -1,7 +1,18 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, KeyboardEvent } from "react";
 import { siteConfig } from "@/config/siteConfig";
 
-export function OsSection() {
+interface OsSectionProps {
+  onOpenChat: () => void;
+}
+
+export function OsSection({ onOpenChat }: OsSectionProps) {
+  const handleComposerKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      onOpenChat();
+    }
+  };
+
   return (
     <section
       className="os"
@@ -84,6 +95,11 @@ export function OsSection() {
           data-at=".58"
           data-drift="6"
           data-sq
+          role="button"
+          tabIndex={0}
+          aria-label={siteConfig.os.composer.openLabel}
+          onClick={onOpenChat}
+          onKeyDown={handleComposerKeyDown}
         >
           <p
             className="composer__text"

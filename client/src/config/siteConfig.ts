@@ -2,7 +2,7 @@ import { themeConfig } from "./themeConfig";
 
 export type MemoryRangeKey = "Day" | "Week" | "Month";
 
-export type ModalId = "access" | "signin" | "status";
+export type ModalId = "access" | "signin" | "status" | "chat";
 
 export interface BarDataset {
   values: readonly number[];
@@ -56,6 +56,7 @@ export const siteConfig = {
     mobileMenuCloseLabel: "关闭导航菜单",
     navLinks: [
       { id: "status", label: "状态", href: "#status", action: "modal" as const, modal: "status" as ModalId },
+      { id: "chat", label: "问 Kin", href: "#chat", action: "modal" as const, modal: "chat" as ModalId },
       { id: "agents", label: "代理", href: "#agents", action: "scroll" as const },
       { id: "memory", label: "记忆", href: "#memory", action: "scroll" as const },
     ],
@@ -118,6 +119,7 @@ export const siteConfig = {
       placeholder: "问 Kin 任何事…",
       typedPrompt: "把我和 Ana 的下午 3 点安排改到周五，并告诉她改期原因。",
       chips: ["图片", "文档"] as readonly string[],
+      openLabel: "打开 Kin 对话",
     },
     toastText: "完成。Ana 的时间已更新。",
   },
@@ -219,6 +221,17 @@ export const siteConfig = {
   modals: {
     demoNoticeBadge: "交互式演示",
     closeLabel: "关闭对话框",
+    chat: {
+      title: "和 Kin 对话",
+      subtitle: "把问题交给 Kin，先从一个小任务开始。",
+      disclaimer: "消息会发送至已配置的通义千问 API。请不要输入密码或其他敏感信息。",
+      welcome: "你好，我是 Kin。你想先处理什么？",
+      inputLabel: "输入消息",
+      inputPlaceholder: "例如：帮我整理今天的待办…",
+      sendLabel: "发送",
+      loadingLabel: "Kin 正在思考…",
+      errorLabel: "暂时无法连接 Kin，请稍后再试。",
+    },
     access: {
       title: "申请私测版访问权限",
       subtitle: "Kin OS 0.9 将以安静且经过硬件验证的批次逐步开放。",

@@ -1178,6 +1178,17 @@ input:focus-visible {
   margin: 0 auto;
   padding: var(--s16);
   border-radius: var(--r-l);
+  cursor: pointer;
+  transition: transform var(--dur-ui) var(--ease-out), background-color var(--dur-ui) var(--ease-out);
+}
+
+.ow--composer:hover {
+  transform: translateY(-2px);
+}
+
+.ow--composer:focus-visible {
+  outline: 2px solid var(--lavender);
+  outline-offset: 4px;
 }
 
 .composer__text {

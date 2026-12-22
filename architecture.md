@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Standalone, remixable static Vite + React + TypeScript website faithfully converted from the licensed MotionSites #37 Kin bundle (`https://motionsites.ai/design/particle-self`). Hosted as a static Addon-managed Manus Webdev project (`features.server: false`, `features.database: false`) serving from `dist/public`.
+Remixable Vite + React + TypeScript client with an Express runtime, faithfully converted from the licensed MotionSites #37 Kin bundle (`https://motionsites.ai/design/particle-self`). Hosted as an Addon-managed Manus Webdev project with `features.server: true`, `features.database: false`, the client served from `dist/public`, and the bundled server entrypoint at `dist/index.js`. The server provides the protected DashScope proxy used by Kin's live chat.
 
 ## Design System (Preserved from Original MotionSites Composition)
 
@@ -30,6 +30,9 @@ Standalone, remixable static Vite + React + TypeScript website faithfully conver
 ├── app.config.ts                     # Platform branding logoUrl
 ├── assets/images/icon.png            # 512x512 Kin mark icon
 ├── eslint.config.js                  # ESLint flat config for Kin modules
+├── server/
+│   ├── qwen.ts                        # Validated server-only DashScope chat proxy
+│   └── _core/index.ts                 # Express bootstrap and /api/chat route
 └── client/
     ├── index.html                    # Clean metadata, favicon, pre-paint .js hook
     ├── public/
@@ -72,7 +75,7 @@ Standalone, remixable static Vite + React + TypeScript website faithfully conver
         │   ├── OsSection.tsx         # Pinned OS showcase with 7 flying glass widgets
         │   ├── MemorySection.tsx     # On-device Memory + Day/Week/Month switcher + encrypted track
         │   ├── AgentsSection.tsx     # Live Agents + Time saved histogram + Golden time ticks
-        │   └── KinDemoModals.tsx     # Client-side demo modals (#access, #signin, #status)
+│   └── KinDemoModals.tsx     # Client-side demo modals (#access, #signin, #status, #chat)
         └── pages/
             ├── Home.tsx              # Orchestrates Kin layout, engine lifecycle, routing & modals
             └── NotFound.tsx          # Kin-styled 404 route
@@ -80,6 +83,13 @@ Standalone, remixable static Vite + React + TypeScript website faithfully conver
 
 ## Dependencies & Serving
 
-- Static Vite build (`pnpm build:static` → `dist/public`), served in development via `pnpm dev:static` on port `3000`.
+- Express development runtime (`pnpm dev`) serves Vite and the API on port `3000`; `pnpm build` creates `dist/public` plus the bundled `dist/index.js`, and `pnpm start` runs the production server. `pnpm dev:static` and `pnpm build:static` remain available for client-only checks and do not provide live chat.
 - `three@0.186.1` bundled directly by Vite (zero external CDN dependency).
 - `@fontsource/inter` and local `client/public/fonts/GeistPixel-*.woff2` ensure 100% self-hosted typography.
+
+## Runtime API & Security Boundary
+
+- `GET /api/health` is an unauthenticated readiness endpoint returning `{ "status": "ok" }`.
+- `POST /api/chat` accepts `{ "messages": [{ "role": "user" | "assistant", "content": string }] }` and returns the normalized assistant message. The browser calls this same-origin endpoint; it never receives the DashScope credential.
+- `server/qwen.ts` reads `DASHSCOPE_API_KEY` at request time, sends the fixed Kin system prompt to `https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions` with `qwen-plus`, limits the conversation to 12 messages and 4,000 characters per message, and emits only safe Chinese error text to clients. Upstream status and generic error diagnostics may be logged, but API keys and user messages are not.
+- Webdev stores `DASHSCOPE_API_KEY` as a protected secret. Automatic publication is disabled; pushing the canonical `main` commit saves the checkpoint without publishing it.

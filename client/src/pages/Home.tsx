@@ -30,6 +30,7 @@ const MODAL_HASHES: Record<string, ModalId> = {
   "#access": "access",
   "#signin": "signin",
   "#status": "status",
+  "#chat": "chat",
 };
 
 export default function Home() {
@@ -249,7 +250,7 @@ export default function Home() {
 
       <main id="top">
         <HeroSection />
-        <OsSection />
+        <OsSection onOpenChat={() => openModal("chat")} />
         <MemorySection />
         <AgentsSection />
       </main>

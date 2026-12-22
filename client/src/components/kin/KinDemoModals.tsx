@@ -9,6 +9,11 @@ interface KinDemoModalsProps {
   pointCount: number;
 }
 
+type ChatMessage = {
+  role: "user" | "assistant";
+  content: string;
+};
+
 export function KinDemoModals({
   activeModal,
   onClose,
@@ -28,6 +33,14 @@ export function KinDemoModals({
   // Sign In demo state
   const [handle, setHandle] = useState("");
   const [enclaveUnlocked, setEnclaveUnlocked] = useState(false);
+
+  // Live Qwen chat state
+  const [chatMessages, setChatMessages] = useState<ChatMessage[]>([
+    { role: "assistant", content: siteConfig.modals.chat.welcome },
+  ]);
+  const [chatInput, setChatInput] = useState("");
+  const [chatLoading, setChatLoading] = useState(false);
+  const [chatError, setChatError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!activeModal) return;
@@ -57,6 +70,43 @@ export function KinDemoModals({
   const handleSignInSubmit = (e: FormEvent) => {
     e.preventDefault();
     setEnclaveUnlocked(true);
+  };
+
+  const handleChatSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    const content = chatInput.trim();
+    if (!content || chatLoading) return;
+
+    const nextMessages: ChatMessage[] = [
+      ...chatMessages,
+      { role: "user", content },
+    ];
+    setChatMessages(nextMessages);
+    setChatInput("");
+    setChatError(null);
+    setChatLoading(true);
+
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: nextMessages }),
+      });
+      const payload = (await response.json().catch(() => null)) as {
+        message?: ChatMessage;
+        error?: string;
+      } | null;
+
+      if (!response.ok || !payload?.message?.content) {
+        throw new Error(payload?.error || modals.chat.errorLabel);
+      }
+
+      setChatMessages((current) => [...current, payload.message as ChatMessage]);
+    } catch (error) {
+      setChatError(error instanceof Error ? error.message : modals.chat.errorLabel);
+    } finally {
+      setChatLoading(false);
+    }
   };
 
   const rendererDetail = webglFallback
@@ -98,6 +148,64 @@ export function KinDemoModals({
             ×
           </button>
         </div>
+
+        {activeModal === "chat" ? (
+          <>
+            <div className="kin-modal__head">
+              <h2 className="kin-modal__title" id="kin-modal-title">
+                {modals.chat.title}
+              </h2>
+              <p className="kin-modal__sub">{modals.chat.subtitle}</p>
+            </div>
+            <p className="kin-modal__disclaimer">{modals.chat.disclaimer}</p>
+
+            <div className="kin-chat">
+              <div className="kin-chat__messages" aria-live="polite">
+                {chatMessages.map((message, index) => (
+                  <div
+                    className={`kin-chat__message kin-chat__message--${message.role}`}
+                    key={`${message.role}-${index}`}
+                  >
+                    {message.content}
+                  </div>
+                ))}
+                {chatLoading ? (
+                  <div className="kin-chat__message kin-chat__message--assistant">
+                    {modals.chat.loadingLabel}
+                  </div>
+                ) : null}
+              </div>
+
+              <form className="kin-chat__form" onSubmit={handleChatSubmit}>
+                <label className="sr-only" htmlFor="kin-chat-input">
+                  {modals.chat.inputLabel}
+                </label>
+                <textarea
+                  id="kin-chat-input"
+                  className="kin-chat__input"
+                  value={chatInput}
+                  onChange={(event) => setChatInput(event.target.value)}
+                  placeholder={modals.chat.inputPlaceholder}
+                  rows={3}
+                  maxLength={4000}
+                  disabled={chatLoading}
+                />
+                <button
+                  type="submit"
+                  className="kin-btn kin-btn--primary kin-btn--full"
+                  disabled={chatLoading || !chatInput.trim()}
+                >
+                  {chatLoading ? modals.chat.loadingLabel : modals.chat.sendLabel}
+                </button>
+              </form>
+              {chatError ? (
+                <p className="kin-chat__error" role="alert">
+                  {chatError}
+                </p>
+              ) : null}
+            </div>
+          </>
+        ) : null}
 
         {activeModal === "access" ? (
           <>
