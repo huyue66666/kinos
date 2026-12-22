@@ -29,3 +29,4 @@
    - Pass `pnpm check` (TypeScript), `pnpm lint` (ESLint), and `pnpm build:static` cleanly.
    - Visually verify desktop (`1440×900`), tablet (`820×1180`), and mobile (`390×844`) views in a real browser: zero console/page errors, zero missing assets, zero horizontal overflow, verified `.pcd` point-cloud rendering, `Day/Week/Month` switching, and modal interactions.
    - Save a clean checkpoint to `origin/main` and deploy via official Webdev publish flow.
+30. **Simplified Chinese Localization**: Translate all user-facing website copy and interface text into Simplified Chinese, set the document locale to `zh-CN`, and keep internal stable keys unchanged for navigation and dataset logic.

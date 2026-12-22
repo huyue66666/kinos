@@ -27,18 +27,17 @@ export default function NotFound() {
           404
         </p>
         <h1 className="kin-modal__title" id="notfound-title">
-          Nothing lives at this address
+          这个地址没有内容
         </h1>
         <p className="kin-modal__sub">
-          Return to Kin OS to explore the point-cloud stage, on-device memory,
-          and live agents.
+          返回 Kin，探索点云舞台、设备端记忆和实时代理。
         </p>
         <button
           type="button"
           className="kin-btn kin-btn--primary"
           onClick={() => setLocation("/")}
         >
-          Back to Kin OS
+          返回 Kin
         </button>
       </section>
     </main>

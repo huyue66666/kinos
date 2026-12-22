@@ -60,10 +60,10 @@ export function KinDemoModals({
   };
 
   const rendererDetail = webglFallback
-    ? "CSS dot-matrix fallback active (WebGL unavailable)"
+    ? modals.status.renderer.fallbackDetail
     : pointCount > 0
-      ? `Active · ${pointCount.toLocaleString(siteConfig.locale.numberLocale)} .pcd points + GPGPU wake`
-      : "Initializing Three.js WebGL point-cloud bust…";
+      ? `${modals.status.renderer.activePrefix}${pointCount.toLocaleString(siteConfig.locale.numberLocale)}${modals.status.renderer.activeSuffix}`
+      : modals.status.renderer.initializing;
 
   return (
     <div
@@ -135,7 +135,7 @@ export function KinDemoModals({
                     className="kin-btn kin-btn--primary"
                     onClick={onClose}
                   >
-                    Done
+                    完成
                   </button>
                 </div>
               </div>
@@ -221,7 +221,7 @@ export function KinDemoModals({
                     className="kin-btn kin-btn--primary"
                     onClick={onClose}
                   >
-                    Continue exploring
+                    继续探索
                   </button>
                 </div>
               </div>
@@ -266,14 +266,16 @@ export function KinDemoModals({
             <div className="kin-status-list">
               <div className="kin-status-row">
                 <div>
-                  <p className="kin-status-row__name">Point-Cloud Stage</p>
+                  <p className="kin-status-row__name">{modals.status.renderer.name}</p>
                   <p className="kin-status-row__detail">{rendererDetail}</p>
                 </div>
                 <span
                   className={`kin-status-pill${webglFallback ? " kin-status-pill--quiet" : " kin-status-pill--live"}`}
                 >
                   <i className="kin-status-pill__dot" aria-hidden="true" />
-                  {webglFallback ? "Fallback" : "WebGL"}
+                  {webglFallback
+                    ? modals.status.renderer.fallbackLabel
+                    : modals.status.renderer.webglLabel}
                 </span>
               </div>
 

@@ -118,7 +118,7 @@ export function MemorySection() {
                     onClick={() => selectRange(key)}
                     onKeyDown={(e) => handleTabKeyDown(e, idx)}
                   >
-                    {key}
+                    {rememberedPanel.rangeLabels[key]}
                   </button>
                 );
               })}
@@ -128,7 +128,7 @@ export function MemorySection() {
           <div
             className="bars"
             role="tabpanel"
-            aria-label={`${rememberedPanel.title} — ${range}`}
+            aria-label={`${rememberedPanel.title} — ${rememberedPanel.rangeLabels[range]}`}
           >
             <div
               className={`bars__plot${grown ? " is-grown" : ""}`}

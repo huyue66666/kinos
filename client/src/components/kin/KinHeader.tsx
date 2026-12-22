@@ -72,7 +72,7 @@ export function KinHeader({
             type="button"
             className="hd__status"
             onClick={() => onOpenModal("status")}
-            aria-label={`${siteConfig.header.statusLabel} — view system status`}
+            aria-label={`${siteConfig.header.statusLabel} — 查看系统状态`}
           >
             <i className="hd__dot" aria-hidden="true" />
             {siteConfig.header.statusLabel}
@@ -169,7 +169,7 @@ export function KinHeader({
                 href="#os"
                 onClick={(e) => handleLinkClick(e, "#os")}
               >
-                <span>OS Frame</span>
+                <span>OS 界面</span>
                 <span aria-hidden="true">↘</span>
               </a>
               {siteConfig.header.navLinks.map((item) => (

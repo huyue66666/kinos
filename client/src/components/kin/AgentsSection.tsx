@@ -70,7 +70,7 @@ export function AgentsSection() {
               {timeSavedPanel.axis.map((label) => (
                 <span
                   key={label}
-                  className={label === "Now" ? "is-now" : undefined}
+                  className={label === timeSavedPanel.nowLabel ? "is-now" : undefined}
                 >
                   {label}
                 </span>
