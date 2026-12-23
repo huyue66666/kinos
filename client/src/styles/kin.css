@@ -150,8 +150,8 @@ input:focus-visible {
 .hero__note {
   position: fixed;
   left: 24px;
-  bottom: 24px;
-  z-index: 3;
+  bottom: 76px;
+  z-index: 11;
   font-size: var(--t-l);
   line-height: var(--lh-l);
   letter-spacing: var(--tr-l);
@@ -1572,7 +1572,7 @@ input:focus-visible {
   .hero__note {
     left: 8px;
     right: 8px;
-    bottom: 8px;
+    bottom: 72px;
     max-width: none;
     padding: 16px;
     border-radius: var(--r-l);
