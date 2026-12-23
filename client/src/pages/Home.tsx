@@ -249,7 +249,7 @@ export default function Home() {
       />
 
       <main id="top">
-        <HeroSection />
+        <HeroSection onOpenChat={() => openModal("chat")} />
         <OsSection onOpenChat={() => openModal("chat")} />
         <MemorySection />
         <AgentsSection />

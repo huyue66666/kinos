@@ -22,6 +22,7 @@ export function KinDemoModals({
   pointCount,
 }: KinDemoModalsProps) {
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const chatInputRef = useRef<HTMLTextAreaElement | null>(null);
 
   // Request Access demo state
   const [email, setEmail] = useState("");
@@ -45,7 +46,8 @@ export function KinDemoModals({
   useEffect(() => {
     if (!activeModal) return;
     const prevActive = document.activeElement as HTMLElement | null;
-    closeBtnRef.current?.focus();
+    const initialFocus = activeModal === "chat" ? chatInputRef.current : closeBtnRef.current;
+    initialFocus?.focus();
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -182,6 +184,7 @@ export function KinDemoModals({
                 </label>
                 <textarea
                   id="kin-chat-input"
+                  ref={chatInputRef}
                   className="kin-chat__input"
                   value={chatInput}
                   onChange={(event) => setChatInput(event.target.value)}

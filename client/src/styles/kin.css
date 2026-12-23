@@ -168,6 +168,38 @@ input:focus-visible {
   color: var(--ink-3);
 }
 
+.hero__actions {
+  display: flex;
+  margin-top: var(--s16);
+}
+
+.hero__chat-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s8);
+  min-height: 40px;
+  padding: 0 var(--s16);
+  border: 0;
+  border-radius: var(--r-s);
+  background: var(--yellow);
+  color: var(--site);
+  font: 500 var(--t-s) / 1 var(--font-text);
+  letter-spacing: var(--tr-s);
+  cursor: pointer;
+  transition:
+    transform var(--dur-ui) var(--ease-out),
+    filter var(--dur-ui) var(--ease-out);
+}
+
+.hero__chat-cta:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.hero__chat-cta:active {
+  transform: scale(var(--press));
+}
+
 .hero__meta {
   display: flex;
   flex-wrap: wrap;
